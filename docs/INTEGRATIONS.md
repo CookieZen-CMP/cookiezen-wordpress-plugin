@@ -31,13 +31,26 @@ Wyłącznik jest domyślnie włączony, a zdalnego wyłącznika integracji z pan
 **Zmiana HTML wstawianego przez wtyczkę podnosi `COOKIEZEN_MARKUP_VERSION`.**
 Podniesienie jednorazowo czyści page cache u wszystkich klientów, którzy zaktualizują wtyczkę, więc tylko wtedy, gdy HTML naprawdę się zmienia.
 
+## Adres loadera a wtyczki przyspieszające (od 1.0.6)
+
+Fragment z poradników o przyspieszaniu WordPressa ucina w filtrze `script_loader_src` wszystko po `?`, razem z kluczem strony, a loader bez klucza dostaje odpowiedź 400 i strona zostaje bez banera.
+Dotyczy to wersji od 1.0.4, które wstawiają loader przez kolejkę skryptów WordPressa; starsze wypisywały znacznik wprost do `<head>`.
+`cookiezen_restore_loader_key()` działa jako ostatni filtr tego łańcucha i dopisuje klucz tylko wtedy, gdy go brakuje.
+
+| Wariant | Stan | Powód |
+|---|---|---|
+| Klucz strony w ścieżce adresu (`/api/cmp/loader/<klucz>`) | odrzucone 2026-12-29 | wymaga i nowej wersji wtyczki, i zmiany trasy, z której korzysta każda strona klienta, a ponad filtr chroni tylko przed przepisaniem gotowego HTML, czego nie znamy z żadnego przypadku: w kodzie z wordpress.org (sprawdzone 2026-12-29) LiteSpeed Cache, SiteGround Optimizer, Autoptimize, WP-Optimize, Hummingbird, Speed Booster Pack i „Remove Query Strings From Static Resources” usuwają tylko parametr wersji albo parametry plików z własnej domeny, wszystkie filtrem `script_loader_src` |
+| Zmiana gotowego znacznika w `script_loader_tag` | odrzucone 2026-12-29 | wymagałaby podmiany adresu wyrażeniem regularnym w cudzym HTML, a żaden sprawdzony optymalizator nie rusza klucza na tym etapie |
+
+Ograniczenie: kod albo narzędzie, które przepisuje gotowy znacznik lub HTML (`script_loader_tag`, bufor wyjścia, serwer pośredniczący, CDN), nadal może uciąć klucz.
+
 ## PixelYourSite (od 1.0.5)
 
 ### Problem
 
 PixelYourSite (PYS) przed decyzją i po odmowie zakłada w przeglądarce własne identyfikatory (`_fbp`, `pbid`, `pys*`, `last_pys*`).
 Z serwera wysyła zdarzenia do Meta Conversions API (CAPI) przez własne endpointy REST i AJAX, które nie sprawdzają zgody.
-Natywnie zna tylko kilka CMP (ConsentMagic, Cookiebot, CookieYes, Real Cookie Banner, Cookie Notice) i nie czyta WP Consent API.
+Natywnie zna tylko kilka CMP (ConsentMagic, Cookiebot, CookieYes, Real Cookie Banner, Cookie Notice), a od 11.4.9 także WP Consent API, ale tylko na stronach z tą wtyczką.
 Natywny `fbq('consent','revoke')` z loadera CookieZen zatrzymuje wyłącznie Pixel w przeglądarce, więc ścieżka serwerowa i identyfikatory PYS przed wersją 1.0.5 nie miały żadnej ochrony.
 
 ### Mechanizm
@@ -65,7 +78,7 @@ Blokada w przeglądarce działa dodatkowo tylko wtedy, gdy loader wydrukował si
 | `SameSite=None` lustra na HTTPS | Powrót z bramki płatności przychodzi międzywitrynowym POST-em, z którym `Lax` nie dochodzi, a Purchase z PHP zostałby zablokowany osobie ze zgodą. |
 | Bez lustra serwer jest zamknięty (fail closed) | Endpointy zdarzeń PYS nie sprawdzają zgody, a CAPI OpenAI nie ma filtra wyłączającego. Skutek: strona, która usunie nasz loader, traci CAPI, dopóki właściciel nie wyłączy integracji filtrem; brak handoffu przez awarię CDN albo bloker też zostawia bramkę zamkniętą. |
 | Strona z wyłączonym CMP przepuszcza PYS jak przed integracją | Bez banera nie da się udzielić zgody, więc zamknięta bramka wyłączałaby PYS całkowicie każdemu byłemu klientowi, który zostawił wtyczkę z kluczem, podczas gdy reszta skryptów jego strony działa swobodnie. Rozstrzyga jawny znacznik `window.__CMP_DISABLED[site_key]` z odpowiedzi loadera, nie sam brak handoffu, bo brak handoffu bywa też awarią; znacznik dostaje tylko odpowiedź 200 dla strony znalezionej w bazie z wyłączonym skryptem. |
-| Druga linia na serwerze obok filtra `pys_disable_server_event_filter` | 403 na trasach `pys-*/v1/event` i strażnik akcji AJAX na `admin_init` obejmują piksele bez własnego filtra oraz dodatki i Pro, które trzymają tę konwencję nazw. |
+| Druga linia na serwerze obok filtra `pys_disable_server_event_filter` | 403 na trasach `pys-*/v1/event` i strażnik akcji AJAX na `admin_init` obejmują piksele bez własnego filtra oraz dodatki i Pro, które trzymają tę konwencję nazw. Zbiorcza trasa `pys/v1/events` (PYS od 11.4.7.1) ma tylko pierwszą linię: PYS pyta o każde zdarzenie filtr `pys_check_consent_by_gdpr` i bez lustra je pomija, a 403 przełączyłoby go na stare trasy do końca sesji przeglądarki. |
 | Filtry ciasteczek PYS tylko poza renderem HTML | Te filtry trafiają też do `pysOptions`, a wartość z renderu zamarzłaby w page cache dla wszystkich, także po zgodzie. |
 | Obrazek `<noscript>` zdejmowany bezwarunkowo | Bez JS baner nie działa i zgody nie da się udzielić, więc zdjęcie jest poprawne dla każdego odwiedzającego i bezpieczne dla page cache. |
 | Atrybuty wykluczające optymalizatory na loaderze dla każdej strony z wtyczką, także bez PYS | Loader opóźniony przez WP Rocket, LiteSpeed albo Rocket Loader zostawia PHP bez lustra, a strony bez PYS i tak potrzebują synchronicznego loadera dla Consent Mode. Zmienia to zachowanie optymalizatorów na całej flocie WordPress. |
@@ -111,6 +124,7 @@ Blokada w przeglądarce działa dodatkowo tylko wtedy, gdy loader wydrukował si
 - Canary na żywych sklepach według `PUBLISHING.md`, sekcja „Canary i wycofanie”.
 
 Sprawdzone przed wydaniem 1.0.5 (2026-10-30): kontrakt zielony na PYS 11.4.4; uprząż zielona na PYS 11.4.4 (PHP 7.4 i 8.x, także z emulacją opóźniania JS) i 11.1.2, scenariusz strony z wyłączonym CMP na PYS 11.4.4 z PHP 8.3; canary 1.0.5-rc.2 zgodny na PYS 11.1.2, 11.4.2.1 i 11.4.4 z WP Rocket, LiteSpeed Cache i Cloudflare, a 1.0.5-rc.3 na PYS 11.4.4 z WP Rocket i Cloudflare.
+Sprawdzone dla 1.0.6 (2026-12-29): kontrakt zielony na PYS 11.4.10; uprząż zielona na PYS 11.4.10 (PHP 8.3) i 11.4.4 (PHP 7.4); bez canary.
 
 ## WP Consent API (od 1.0.3)
 

@@ -17,6 +17,7 @@ Dokumentacja i komentarze są po polsku, identyfikatory po angielsku; komentarze
 ## Komendy
 
 ```bash
+php tests/loader-url.php                                    # klucz strony w adresie loadera mimo cudzych filtrow adresow
 php tests/pys-gate.php                                      # logika bramki PixelYourSite na atrapach WordPressa
 php tests/pys-contract.php <rozpakowany pixelyoursite>      # nazwy z wnętrza PixelYourSite na prawdziwej paczce
 ./scripts/build-wordpress-plugin.sh --validate-readme
