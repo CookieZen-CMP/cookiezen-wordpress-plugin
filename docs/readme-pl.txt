@@ -4,7 +4,7 @@ Tags: cookie banner, cookie consent, GDPR, google consent mode, cookie notice
 Requires at least: 5.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -149,6 +149,11 @@ Usługę dostarcza Semavo Solutions Sp. z o.o.: [Polityka prywatności](https://
 
 == Changelog ==
 
+= 1.0.6 =
+* [Fix] Baner nie znika już na stronach, których motyw albo wklejony fragment kodu usuwa parametry z adresów skryptów. Wtyczka przywraca klucz strony w adresie skryptu CookieZen.
+* [Fix] Integracja z PixelYourSite: po wycofaniu zgody na marketing znikają też dwa wpisy, które nowsze wersje PixelYourSite trzymają w sesji przeglądarki.
+* [Enhancement] Jednorazowe czyszczenie page cache popularnych wtyczek po aktualizacji.
+
 = 1.0.5 =
 * [Add] Integracja z PixelYourSite: dopóki odwiedzający nie wyrazi zgody na marketing, śledzenie PixelYourSite nie działa w przeglądarce, zdarzenia z serwera (Conversions API) nie są wysyłane, a ciasteczka śledzące nie są zapisywane; po zgodzie startuje na tej samej stronie; po wycofaniu zgody jego ciasteczka są usuwane, a od PixelYourSite 11.4.3 milknie jeszcze na tej samej stronie. Przy nieaktywnej subskrypcji CookieZen integracja nie wstrzymuje PixelYourSite.
 * [Add] Jednorazowe czyszczenie page cache popularnych wtyczek po aktualizacji.
@@ -170,6 +175,9 @@ Usługę dostarcza Semavo Solutions Sp. z o.o.: [Polityka prywatności](https://
 * [Enhancement] Dobór priorytetu wstawiania skryptu pod kątem zgodności z motywami, w tym z Elementor Pro.
 
 == Upgrade Notice ==
+
+= 1.0.6 =
+Naprawia brak banera na stronach, których motyw albo wklejony fragment kodu usuwa parametry z adresów skryptów. Page cache popularnych wtyczek zostaje jednorazowo wyczyszczony po aktualizacji.
 
 = 1.0.5 =
 PixelYourSite czeka teraz na zgodę na marketing, w przeglądarce i na serwerze. Page cache popularnych wtyczek zostaje jednorazowo wyczyszczony po aktualizacji.
