@@ -444,7 +444,7 @@ add_filter( 'script_loader_tag', 'cookiezen_pys_script_loader_tag', 10, 3 );
  * Bez lustra wtyczka usuwa identyfikatory, ktore zapisuje PYS: `pys*`,
  * `last_pys*`, `pbid`, `_fbp` i `_fbc` (dwa ostatnie PYS zaklada sam przy
  * ladowaniu piksela Meta), `__oppref` (identyfikator klikniecia OpenAI z PHP) oraz
- * wpis sessionStorage z referrerem sesji. Przy wycofaniu i na starcie kazdej
+ * wpisy PYS w sessionStorage. Przy wycofaniu i na starcie kazdej
  * odslony bez zgody, bo zdarzenie spoza haka (np. odswiezenie ID zdarzenia przy
  * koszyku) moze cos jeszcze zapisac do konca strony. Wyjatek to start z odpowiedzia
  * geo w drodze: odwiedzajacy spoza regionu dostanie za chwile zwolnienie, a
@@ -464,7 +464,7 @@ function cookiezen_pys_mirror_js( $site_key ) {
         . 'for(j=p.length-2;j>=0;j--){s.push(";domain=."+p.slice(j).join("."));}'
         . 'for(i=0;i<c.length;i++){m=c[i].split("=")[0].replace(/^\s+|\s+$/g,"");'
         . 'if(/^(pys|last_pys)|^(pbid|_fbp|_fbc|__oppref)$/.test(m)){for(j=0;j<s.length;j++){d.cookie=m+"=;path=/;max-age=0"+s[j];}}}'
-        . 'try{w.sessionStorage.removeItem("pys_session_entry_referrer");}catch(e){}}'
+        . 'try{w.sessionStorage.removeItem("pys_session_entry_referrer");w.sessionStorage.removeItem("pys_events_endpoint_off");w.sessionStorage.removeItem("pys_atc_done");}catch(e){}}'
         . 'function set(v,keep){on=v;try{d.cookie=n+"="+(v?"1":"")+";path=/"+(v?"":";max-age=0")+(location.protocol==="https:"?";SameSite=None;Secure":";SameSite=Lax");if(!v&&!keep){clear();}}catch(e){}}'
         . 'function start(){if(off){return true;}if(!h){return false;}if(h.meta){return !!h.meta.granted;}'
         . 'var c=h.existingCategories;return !!(h.hasConsent&&c&&c.marketing)||!!(h.region&&h.region.exempt);}'
@@ -627,7 +627,7 @@ add_action( 'wp_loaded', 'cookiezen_pys_unhook_session_orders' );
  * Licznik wersji znacznikow, ktore wtyczka wstawia do HTML. Podnosi sie go tylko
  * wtedy, gdy zmienia sie HTML strony, bo jego zmiana czysci page cache klientow.
  */
-define( 'COOKIEZEN_MARKUP_VERSION', '3' );
+define( 'COOKIEZEN_MARKUP_VERSION', '4' );
 
 /**
  * Jednorazowe czyszczenie page cache po zmianie znacznikow.

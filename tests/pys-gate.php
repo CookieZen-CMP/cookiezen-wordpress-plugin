@@ -348,7 +348,7 @@ for (const [name, sc] of Object.entries(scenarios)) {
       } else jar[k] = { val, attrs: attrs.map((a) => a.trim()) };
     },
   };
-  const session = { pys_session_entry_referrer: 'https://ref.example/' };
+  const session = { pys_session_entry_referrer: 'https://ref.example/', pys_events_endpoint_off: '1', pys_atc_done: 'x', cudzy_wpis: '1' };
   const window = {
     __CMP_LOADER: sc.handoff,
     addEventListener: (t, f) => { if (t === 'cookiezen:consent') listeners.push(f); },
@@ -421,7 +421,7 @@ JS;
     check( 'JS: wycofanie usuwa identyfikatory PYS na hoscie i domenach nadrzednych', $wycofanie['deletions'][1], $pys_deleted );
     check( 'JS: ponowna zgoda niczego nie usuwa', $wycofanie['deletions'][2], array() );
     check( 'JS: cudze ciasteczka zostaja', $wycofanie['left'], array( '_ga', 'cmp_pys_site_abc', 'mypys', 'pbid_x', 'wp_woocommerce_session_x' ) );
-    check( 'JS: wycofanie usuwa referrer sesji PYS z sessionStorage', $wycofanie['session'], array() );
+    check( 'JS: wycofanie usuwa wpisy PYS z sessionStorage, cudze zostaja', $wycofanie['session'], array( 'cudzy_wpis' ) );
     check( 'JS: hak po wycofaniu i ponownej zgodzie', $wycofanie['filters'], array( array( false, false ), array( true, true ), array( false, false ) ) );
     check( 'JS: start bez zgody usuwa pozostalosci PYS', $result['start bez zgody sprzata']['deletions'][0], $pys_deleted );
     check( 'JS: geo w drodze, start niczego nie usuwa', $result['geo w drodze, potem zwolnienie']['deletions'], array( array(), array() ) );

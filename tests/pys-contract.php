@@ -91,6 +91,8 @@ foreach ( array( 'pys_disable_server_event_filter', 'pys_check_consent_by_gdpr',
 contract( 'funkcja pys_html_render_context', false !== strpos( $php, 'function pys_html_render_context(' ), true );
 contract( 'trasa REST pys-facebook/v1/event', 1 === preg_match( "#register_rest_route\(\s*'pys-facebook/v1',\s*'/event'#", $php ) );
 contract( 'trasa REST pys-openai/v1/event', 1 === preg_match( "#register_rest_route\(\s*'pys-openai/v1',\s*'/event'#", $php ), true );
+// Zbiorcza trasa omija strazniki 403 z cookiezen.php, wiec o zgodzie decyduje na niej wylacznie to pytanie PYS.
+contract( 'trasa zbiorcza pys/v1/events pyta o zgode na kazde zdarzenie', false === strpos( $php, 'class EventsEndpoint' ) || ( 1 === preg_match( '/function prepare\(.{0,1200}?pys_server_event_has_consent\(\s*\$platform/s', $php ) && 1 === preg_match( '/function pys_server_event_has_consent\(.{0,200}?Consent\(\)->mayFire\(\s*\$platform/s', $php ) ) );
 contract( 'akcja AJAX pys_api_event', false !== strpos( $php, "'wp_ajax_nopriv_pys_api_event'" ) );
 contract( 'akcja AJAX pys_openai_api_event', false !== strpos( $php, "'wp_ajax_nopriv_pys_openai_api_event'" ), true );
 contract( 'wysylka asynchroniczna Meta: pys_send_server_event', false !== strpos( $php, "protected \$action = 'pys_send_server_event'" ) );
