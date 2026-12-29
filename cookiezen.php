@@ -169,6 +169,8 @@ function cookiezen_inject_script() {
     $loader_url = add_query_arg( 'site_key', $site_key, 'https://cz-cdn.com/api/cmp/loader' );
 
     wp_enqueue_script( 'cookiezen-loader', $loader_url, array(), COOKIEZEN_VERSION, false );
+    // Rejestracja tuz przed drukiem: przy rownym priorytecie wygrywa ostatni zarejestrowany filtr.
+    add_filter( 'script_loader_src', 'cookiezen_restore_loader_key', PHP_INT_MAX, 2 );
     if ( cookiezen_pys_enabled() && cookiezen_pys_active() ) {
         wp_add_inline_script( 'cookiezen-loader', cookiezen_pys_mirror_js( $site_key ), 'after' );
     }
@@ -181,6 +183,24 @@ function cookiezen_inject_script() {
  * Ekstremalny -9999 wstawial skrypt przed charsetem co rozjezdzalo layout Elementor Pro.
  */
 add_action( 'wp_head', 'cookiezen_inject_script', 1 );
+
+/**
+ * Klucz strony wraca do adresu loadera, gdy ucial go cudzy filtr.
+ *
+ * Fragment z poradnikow o przyspieszaniu WordPressa ucina w `script_loader_src`
+ * wszystko po `?`, a loader bez `site_key` dostaje odpowiedz 400: strona zostaje
+ * bez banera i bez domyslnej odmowy Consent Mode, a wlasciciel tego nie widzi.
+ * Adres z innym kluczem, z innego hosta albo pusty to decyzja strony i zostaje.
+ */
+function cookiezen_restore_loader_key( $src, $handle = '' ) {
+    if ( 'cookiezen-loader' !== $handle || ! is_string( $src ) || ! preg_match( '#^(?:https?:)?//cz-cdn\.com/api/cmp/loader(?:\?|$)#', $src ) ) {
+        return $src;
+    }
+    if ( preg_match( '/[?&;]site_key=[^&]/', $src ) ) {
+        return $src;
+    }
+    return add_query_arg( 'site_key', get_option( 'cookiezen_site_key' ), $src );
+}
 
 /**
  * Atrybuty, po ktorych optymalizatory JS pomijaja skrypt: LiteSpeed
