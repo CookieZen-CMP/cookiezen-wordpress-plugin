@@ -229,8 +229,10 @@ Nagłówek w pliku PHP potrafi wziąć górę nad readme, więc karta wtyczki, w
 Zespół recenzji zgłosił nam to 2026-09-21 jako błąd blokujący; build od tego czasu odrzuca obecność tego nagłówka w pliku PHP.
 
 Przed każdym zgłoszeniem uruchom wtyczkę [Plugin Check](https://wordpress.org/plugins/plugin-check/) na środowisku testowym, w Narzędzia → Sprawdź wtyczkę.
+Lokalnie działa w Dockerze na obrazach `mariadb` i `wordpress:cli`: `wp plugin check cookiezen --require=wp-content/plugins/plugin-check/cli.php`, a paczkę skopiuj do kontenera przez `docker cp`.
+W WordPress Playground się nie uruchamia, bo PHP skompilowane do WebAssembly pada na wp-cli (zmierzone 2026-12-29).
 Formularz zgłoszeniowy wymaga potwierdzenia, że jej uwagi są rozwiązane poza tymi, które uznajesz za fałszywe trafienia.
-Plugin Check dla 1.0.5 (2026-10-31) nie zgłasza już `NonEnqueuedScript`; tekst o synchronicznym loaderze w sekcji o odpowiedziach dla recenzji zostaje na wypadek pytania recenzenta, ale jego pierwsze zdanie trzeba wtedy dopasować do bieżącego wyniku.
+Plugin Check dla 1.0.5 (2026-10-31) i 1.0.6 (2027-01-01) nie zgłasza `NonEnqueuedScript`; tekst o synchronicznym loaderze w sekcji o odpowiedziach dla recenzji zostaje na wypadek pytania recenzenta, ale jego pierwsze zdanie trzeba wtedy dopasować do bieżącego wyniku.
 Świadome wyjątki od reguł Plugin Check są oznaczone w `cookiezen.php` komentarzem `phpcs:ignore` z powodem po angielsku, czytelnym dla recenzji: `NonceVerification.Recommended` w strażniku AJAX, który wyłącznie odrzuca anonimowe zapytania zdarzeń PixelYourSite, oraz `NonPrefixedHooknameFound` przy publicznych hakach czyszczenia cache LiteSpeed Cache, Nginx Helper i Breeze, które trzeba wołać pod ich nazwami.
 Nowy wyjątek dostaje taki sam komentarz z powodem, a nie ciche wyłączenie reguły dla całego pliku.
 
