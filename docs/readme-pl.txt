@@ -42,7 +42,7 @@ Meta Pixel (Facebook Pixel) i TikTok Pixel wysyłają zdarzenia z przeglądarki 
 
 = Dowody zgód RODO i statystyki =
 
-CookieZen pomaga spełniać wymogi RODO i dyrektywy ePrivacy: odwiedzający wybiera w banerze, na które kategorie plików cookie się zgadza, a Ty masz dowód każdej decyzji na wypadek kontroli. W rejestrze zapisujemy decyzję, jej identyfikator, datę i godzinę, kraj, język, wersję polityki, informację o przeglądarce i skrót adresu IP, nigdy sam adres. W panelu widzisz też współczynnik akceptacji zgód, czyli ile ruchu realnie trafia do Twojej analityki i reklam.
+CookieZen pomaga spełniać wymogi RODO i dyrektywy ePrivacy: odwiedzający wybiera w banerze, na które kategorie plików cookie się zgadza, a każda decyzja jest zapisywana z datą, godziną, krajem i językiem, więc masz dowód zgody na wypadek kontroli. W panelu widzisz też współczynnik akceptacji zgód, czyli ile ruchu realnie trafia do Twojej analityki i reklam.
 
 = Testy A/B banera =
 

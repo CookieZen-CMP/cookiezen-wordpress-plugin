@@ -42,7 +42,7 @@ Meta Pixel (Facebook Pixel) and TikTok Pixel send events from the browser only a
 
 = GDPR consent records and statistics =
 
-CookieZen helps you meet the requirements of the GDPR and the ePrivacy Directive: visitors choose in the banner which categories of cookies they accept, and you keep proof of every decision in case of an audit. The register stores the decision, its ID, the date and time, the country, the language, the policy version, browser information and a hash of the IP address, never the address itself. The panel also shows your consent acceptance rate, meaning how much of your traffic actually reaches your analytics and your ads.
+CookieZen helps you meet the requirements of the GDPR and the ePrivacy Directive: visitors choose in the banner which categories of cookies they accept, and every decision is stored with its date, time, country and language, so you have proof of consent in case of an audit. The panel also shows your consent acceptance rate, meaning how much of your traffic actually reaches your analytics and your ads.
 
 = A/B tests of the banner =
 
