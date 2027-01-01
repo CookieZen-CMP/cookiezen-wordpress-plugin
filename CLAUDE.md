@@ -38,6 +38,7 @@ Build zapisuje paczkę wyłącznie do `dist/`: panel CookieZen nie serwuje wtycz
 
 ## Git
 
-Te same zasady co w `cmp-app` (jego `CLAUDE.md`, sekcja „Zero automatycznego gita”): `commit`, `push` i PR wyłącznie na jawną, świeżą komendę, a edycja we własnym worktree w `.claude/worktrees/`.
+Te same zasady co w `cmp-app` (jego `CLAUDE.md`, sekcja „Git: commit i push sam, PR na komendę”): commit po domkniętym, sprawdzonym kawałku i push gałęzi sesji agent robi sam, PR i merge wyłącznie na jawną, świeżą komendę właściciela, a edycja odbywa się we własnym worktree w `.claude/worktrees/`.
+Publikację w katalogu WordPress.org i import polskich tłumaczeń robi agent wyłącznie na jawną zgodę właściciela na tę wersję (`PUBLISHING.md`, sekcja „Wydanie nowej wersji”).
 Opis commita po polsku, z typem i zakresem po angielsku, na przykład `fix(wordpress-plugin): ...`.
 Zmiana kontraktu z loaderem albo banerem zmienia oba repozytoria (to i `cmp-app` z testem kontraktu), więc commity idą w parze.
