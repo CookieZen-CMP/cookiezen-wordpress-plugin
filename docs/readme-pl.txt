@@ -1,4 +1,4 @@
-=== CookieZen - baner cookies RODO i zgoda na cookies z Google Consent Mode v2 ===
+=== CookieZen - baner cookies i zgoda RODO z Google Consent Mode v2 ===
 Contributors: cookiezen
 Tags: cookie banner, cookie consent, GDPR, google consent mode, cookie notice
 Requires at least: 5.5
