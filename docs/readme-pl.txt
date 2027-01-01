@@ -1,4 +1,4 @@
-=== CookieZen - baner cookies i zgody RODO z Google Consent Mode v2 ===
+=== CookieZen - baner cookies RODO i zgoda na cookies z Google Consent Mode v2 ===
 Contributors: cookiezen
 Tags: cookie banner, cookie consent, GDPR, google consent mode, cookie notice
 Requires at least: 5.5
@@ -22,7 +22,7 @@ Kolory, logo, układ, treści i własny CSS zmieniasz w całości w panelu Cooki
 
 = Automatyczny skaner cookies =
 
-CookieZen przechodzi po kluczowych podstronach i wykrywa ciasteczka, czyli pliki cookie, oraz piksele śledzące, także te uruchamiane dopiero po zgodzie. Skan powtarza się automatycznie co 30 dni, więc lista nie zostaje w tyle za zmianami na stronie.
+CookieZen przechodzi po kluczowych podstronach i wykrywa ciasteczka, czyli pliki cookie, oraz piksele śledzące, także te uruchamiane dopiero po zgodzie. Skan powtarza się automatycznie co 30 dni, więc lista ciasteczek nie zostaje w tyle za zmianami na stronie.
 
 = Google Consent Mode v2 bez konfiguracji =
 
@@ -42,7 +42,7 @@ Meta Pixel (Facebook Pixel) i TikTok Pixel wysyłają zdarzenia z przeglądarki 
 
 = Dowody zgód RODO i statystyki =
 
-CookieZen pomaga spełniać wymogi RODO i dyrektywy ePrivacy: odwiedzający wybiera w banerze, na które kategorie plików cookie się zgadza, a każda decyzja jest zapisywana z datą, godziną, krajem i językiem, więc masz dowód zgody na wypadek kontroli. W panelu widzisz też współczynnik akceptacji zgód, czyli ile ruchu realnie trafia do Twojej analityki i reklam.
+CookieZen pomaga spełniać wymogi RODO i dyrektywy ePrivacy: odwiedzający wybiera w banerze, na które kategorie plików cookies się zgadza, a każda decyzja jest zapisywana z datą, godziną, krajem i językiem, więc masz dowód zgody na wypadek kontroli. W panelu widzisz też współczynnik akceptacji zgód, czyli ile ruchu realnie trafia do Twojej analityki i reklam.
 
 = Testy A/B banera =
 
@@ -85,9 +85,9 @@ Jeśli baner się nie pokazuje, sprawdź w ustawieniach wtyczki, czy Site Key je
 
 Site Key jest w panelu CookieZen, w zakładce Integracja Twojej domeny. Załóż darmowe konto na cookiezen.pl, dodaj domenę i skopiuj klucz.
 
-= Czy CookieZen to baner cookies, powiadomienie o ciasteczkach czy platforma CMP? =
+= Czy CookieZen to baner cookies, powiadomienie o cookies czy platforma CMP? =
 
-Wszystko naraz, tylko oglądane z różnych stron. Odwiedzający widzi baner cookies (po angielsku cookie banner), nazywany też powiadomieniem o ciasteczkach, w którym zgadza się na pliki cookie albo je odrzuca. Pod spodem CookieZen działa jako platforma zarządzania zgodami (CMP): skanuje stronę w poszukiwaniu cookies, przekazuje decyzję odwiedzającego do tagów Google i Microsoft i przechowuje dowody zgód.
+Wszystko naraz, tylko oglądane z różnych stron. To, co widzi odwiedzający, to baner cookies (po angielsku cookie banner), czyli informacja o cookies z prośbą o zgodę na ciasteczka. Pod spodem CookieZen działa jako platforma zarządzania zgodami (CMP): skanuje stronę w poszukiwaniu cookies, przekazuje decyzję odwiedzającego do tagów Google i Microsoft i przechowuje dowody zgód.
 
 = Czy wtyczka jest darmowa? =
 

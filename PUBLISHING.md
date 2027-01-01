@@ -193,6 +193,8 @@ Katalog prosi, żeby nie wysyłać serii drobnych poprawek readme, więc wszystk
 Zgoda właściciela i tłumaczenie obowiązują tak samo jak przy wydaniu.
 
 Regulamin katalogu (punkt 12) zakazuje upychania słów kluczowych i nazw konkurencyjnych wtyczek, więc zdanie o alternatywie dla innej platformy, które stoi na karcie Shopera, tu nie wchodzi.
+Wyszukiwarka katalogu (`class-plugin-search.php`, sprawdzone 2027-01-01) najmocniej liczy nazwę w języku odwiedzającego, potem krótki opis, opis i tagi, a wynik podbija według liczby instalacji i oceny, więc w polskim katalogu pracuje `docs/readme-pl.txt`, nie tekst angielski.
+Po polsku liczy się dokładna forma słowa: wtyczka wychodziła na „ciasteczka” i „zgoda”, a nie na „ciasteczek”, „plików” i „informacja”, których w opisie nie było; przy redakcji zostaw formy, które już w nim stoją.
 Opis nie mówi też, że nie przechowujemy danych osobowych ani że skrót adresu IP jest nieodwracalny: to pseudonimizacja, a regulamin CookieZen wymienia te dane jako osobowe (uzasadnienie w repo `cmp-app`, `docs/marketing/USP.md`, punkt 15).
 
 ## Tłumaczenie po wydaniu
