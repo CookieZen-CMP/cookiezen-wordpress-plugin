@@ -137,6 +137,10 @@ Zmiana dotykająca jednej grafiki musi zostawić pozostałe bajt w bajt nietkni�
 
 ## Wydanie nowej wersji
 
+**Wydanie robi agent, ale tylko na jawną zgodę właściciela na tę konkretną wersję** (decyzja właściciela z 2027-01-01).
+Opis zmian po angielsku i po polsku właściciel akceptuje przed PR-em, a zgoda na publikację obejmuje merge PR-a z wydaniem, wysyłkę do SVN i import tych zaakceptowanych tekstów.
+Bez niej agent kończy na paczce w `dist/` i nie rusza kopii SVN; zgoda na jedną wersję nie przechodzi na następną.
+
 Podbij metadane w tym repo: `Version:` w `cookiezen.php`, `Stable tag:` w `readme.txt` oraz wpis w sekcji `== Changelog ==`, opcjonalnie też w `== Upgrade Notice ==`.
 Build wymusza zgodność tych pól, więc rozjazd zatrzyma się lokalnie, a nie u recenzenta.
 
@@ -152,17 +156,23 @@ Zbuduj i zwaliduj paczkę:
 ./scripts/build-wordpress-plugin.sh --validate-readme
 ```
 
-Wykonaj smoke test zbudowanej paczki, potem zacommituj to repo ręcznie.
+Wykonaj smoke test i Plugin Check na zbudowanej paczce, a potem zmerguj PR z wydaniem.
 
-Na koniec zsynchronizuj SVN, a po publikacji przejdź do sekcji „Tłumaczenie po wydaniu”:
+Na koniec zsynchronizuj SVN w istniejącej kopii roboczej `~/Projects/cookiezen-svn`:
 
 ```bash
-cd cookiezen-svn
-# zaktualizuj trunk/ z nowego ZIP-a, jak w kroku 2 sekcji o pierwszym commicie
-svn ci -m "Update to X.Y.Z" --username cookiezen
+cd ~/Projects/cookiezen-svn && svn update
+# podmień w trunk/ pliki z dist/cookiezen/ (nowy plik: svn add, usunięty: svn rm)
 svn cp trunk tags/X.Y.Z
-svn ci -m "Tag X.Y.Z" --username cookiezen
+svn ci -m "Release X.Y.Z" --username cookiezen
 ```
+
+Kod i tag idą jednym commitem, żeby `Stable tag` ani przez chwilę nie wskazywał katalogu, którego nie ma.
+Paczkę w `dist/` zbuduj ponownie po merge'u, z drzewa zgodnego z `main` (`git diff origin/main` po `git fetch` nic nie pokazuje).
+Przed `svn ci` porównaj przez `diff -r` katalogi `trunk/` i `tags/X.Y.Z/` z `dist/cookiezen/`.
+Samo `svn ci` agent uruchamia w panelu Terminal aplikacji: hasło konta `cookiezen` jest zapamiętane na Macu właściciela, a gdy terminal o nie zapyta, wpisuje je właściciel.
+
+Po wysyłce sprawdź, że katalog podaje nową wersję (`https://api.wordpress.org/plugins/info/1.2/`, przy 1.0.6 w ciągu minuty), porównaj opublikowany ZIP z paczką i przejdź do sekcji „Tłumaczenie po wydaniu”.
 
 Sam bump pola `Tested up to`, bez zmian w kodzie, jest dozwolony przez [wytyczne katalogu](https://developer.wordpress.org/plugins/wordpress-org/detailed-plugin-guidelines/).
 Rób go po każdym większym wydaniu WordPressa, ale dopiero po smoke teście na tej wersji.
@@ -183,10 +193,16 @@ Build wtyczki czyści cały `dist/`, więc skrypt uruchamiaj po buildzie i impor
 Opis paruje z `readme.txt` jednostka w jednostkę, więc oba pliki readme muszą mieć tę samą kolejność nagłówków, akapitów i punktów list; przy rozjeździe skrypt pokazuje pierwszą różnicę i niczego nie zapisuje, bo przesunięte pary trafiłyby do importu jako zatwierdzone.
 Kodem 1 z listą do sprawdzenia kończą się też: oryginał bez tłumaczenia, tłumaczenie identyczne z oryginałem i tekst z repo, którego eksport nie zawiera, czyli zwykle projekt readme jeszcze nieodświeżony po wydaniu.
 
-Import robi człowiek zalogowany na konto `cookiezen`: w każdym z czterech projektów polskiego tłumaczenia „Import Translations”, plik tego projektu, Format: Auto Detect, Status: Current (formularz z 2026-10-31).
+Import robi agent w Chrome właściciela, zalogowanym na konto `cookiezen`, w ramach zgody na wydanie; bez zalogowanej przeglądarki prosi o zalogowanie i nie wpisuje hasła.
+Najpierw odczytaj liczbę brakujących tekstów na https://translate.wordpress.org/locale/pl/default/wp-plugins/cookiezen/ i wgrywaj tylko do projektów, w których czegoś brakuje: „Import Translations”, plik tego projektu, Format: Auto Detect, Status: Current.
+Wystarczy plik z nagłówkiem i samymi nowymi tekstami; po imporcie do Stable Readme serwis sam uzupełnił Development Readme (2027-01-01).
+Po imporcie wszystkie projekty mają 100%, a nowe teksty widać na https://pl.wordpress.org/plugins/cookiezen/.
+
+**Pułapka: serwis tłumaczeń ogranicza liczbę zapytań.**
+Skrypt kończy się wtedy komunikatem HTTP 429 i niczego nie zapisuje; ponów go po kilku minutach.
 
 **Pułapka: projekt readme odświeża się z opóźnieniem po wydaniu.**
-Przez pewien czas po publikacji w SVN Stable Readme ma jeszcze oryginały poprzedniej wersji, choć strona wtyczki pokazuje już nowy opis; skrypt uruchamiaj dopiero, gdy na stronie tłumaczenia przybędzie oryginałów albo pojawią się nowe teksty.
+Przez pewien czas po publikacji w SVN Stable Readme ma jeszcze oryginały poprzedniej wersji, choć strona wtyczki pokazuje już nowy opis; skrypt uruchamiaj dopiero, gdy na stronie tłumaczenia przybędzie oryginałów albo pojawią się nowe teksty (przy 1.0.6 były tam w ciągu 20 minut od wysyłki).
 
 **Pułapka: tekst z różnicą w adresie trafia do „Waiting” mimo roli PTE.**
 GlotPress porównuje adresy w oryginale i tłumaczeniu, a tłumaczenie przykładowego adresu (`YOUR_SITE_KEY` → `TWOJ_SITE_KEY`) daje ostrzeżenie; taki tekst zatwierdza się ręcznie przyciskiem Approve z odrzuceniem ostrzeżenia, osobno w Stable Readme i w Development Readme.

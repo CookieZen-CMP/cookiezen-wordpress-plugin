@@ -6,8 +6,8 @@
  *   - interfejs z languages/cookiezen-pl_PL.po;
  *   - opis z docs/readme-pl.txt, parowany jednostka w jednostke z readme.txt.
  * Pliki trafiaja do katalogu wyjsciowego (domyslnie dist/tlumaczenia/, poza gitem),
- * a import robi czlowiek w GlotPress ("Import Translations", status Current), bo
- * wymaga konta z rola PTE. Procedura: PUBLISHING.md, sekcja "Tlumaczenie po wydaniu".
+ * a import w GlotPress ("Import Translations", status Current) wymaga konta z rola
+ * PTE i zgody wlasciciela. Procedura: PUBLISHING.md, sekcja "Tlumaczenie po wydaniu".
  *
  * Uzycie:
  *   node scripts/build-translation-po.mjs [katalog-wyjsciowy]
