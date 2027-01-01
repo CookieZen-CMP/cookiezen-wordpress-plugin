@@ -2,9 +2,9 @@
 Contributors: cookiezen
 Tags: cookie banner, cookie consent, GDPR, google consent mode, cookie notice
 Requires at least: 5.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -149,6 +149,11 @@ The service is provided by Semavo Solutions Sp. z o.o.: [Privacy policy](https:/
 
 == Changelog ==
 
+= 1.0.6 =
+* [Fix] The banner no longer disappears on sites whose theme or a code snippet removes query strings from script addresses. The plugin now puts the site key back into the address of the CookieZen script.
+* [Fix] PixelYourSite integration: two entries that newer PixelYourSite versions keep in the browser session are now removed too when marketing consent is withdrawn.
+* [Enhancement] The page cache of common caching plugins is cleared once after the update.
+
 = 1.0.5 =
 * [Add] PixelYourSite integration: until the visitor gives marketing consent, PixelYourSite's tracking does not run in the browser, its server-side events (Conversions API) are not sent and its tracking cookies are not set; after consent it starts on the same page; after consent is withdrawn its cookies are removed and, with PixelYourSite 11.4.3 or newer, it stops on the same page. While your CookieZen subscription is inactive, the integration does not hold PixelYourSite back.
 * [Add] The page cache of common caching plugins is cleared once after an update.
@@ -170,6 +175,9 @@ The service is provided by Semavo Solutions Sp. z o.o.: [Privacy policy](https:/
 * [Enhancement] The script insertion priority was tuned for theme compatibility, including Elementor Pro.
 
 == Upgrade Notice ==
+
+= 1.0.6 =
+Fixes a missing banner on sites whose theme or a code snippet removes query strings from script addresses. The page cache of common caching plugins is cleared once after the update.
 
 = 1.0.5 =
 PixelYourSite now waits for marketing consent, in the browser and on the server. The page cache of common caching plugins is cleared once after the update.

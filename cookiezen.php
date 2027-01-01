@@ -3,7 +3,7 @@
  * Plugin Name: CookieZen
  * Plugin URI: https://cookiezen.pl/?utm_source=wordpress&utm_medium=plugin&utm_campaign=plugin_uri
  * Description: A consent management platform (CMP) for handling visitor consent. Automatic scanner, Google Consent Mode v2, full cookie banner customization and regulatory compliance in one place.
- * Version: 1.0.5
+ * Version: 1.0.6
  * Author: Semavo Solutions Sp. z o.o.
  * Author URI: https://cookiezen.pl
  * Requires at least: 5.5
@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * pilnuje tego walidacja w scripts/build-wordpress-plugin.sh, bo naglowka nie da
  * sie odczytac na frontzie bez czytania pliku przy kazdym zadaniu.
  */
-define( 'COOKIEZEN_VERSION', '1.0.5' );
+define( 'COOKIEZEN_VERSION', '1.0.6' );
 
 /*
  * Nie wolamy `load_plugin_textdomain()`. Mechanizm just-in-time sam znajduje plik
@@ -169,6 +169,8 @@ function cookiezen_inject_script() {
     $loader_url = add_query_arg( 'site_key', $site_key, 'https://cz-cdn.com/api/cmp/loader' );
 
     wp_enqueue_script( 'cookiezen-loader', $loader_url, array(), COOKIEZEN_VERSION, false );
+    // Rejestracja tuz przed drukiem: przy rownym priorytecie wygrywa ostatni zarejestrowany filtr.
+    add_filter( 'script_loader_src', 'cookiezen_restore_loader_key', PHP_INT_MAX, 2 );
     if ( cookiezen_pys_enabled() && cookiezen_pys_active() ) {
         wp_add_inline_script( 'cookiezen-loader', cookiezen_pys_mirror_js( $site_key ), 'after' );
     }
@@ -181,6 +183,24 @@ function cookiezen_inject_script() {
  * Ekstremalny -9999 wstawial skrypt przed charsetem co rozjezdzalo layout Elementor Pro.
  */
 add_action( 'wp_head', 'cookiezen_inject_script', 1 );
+
+/**
+ * Klucz strony wraca do adresu loadera, gdy ucial go cudzy filtr.
+ *
+ * Fragment z poradnikow o przyspieszaniu WordPressa ucina w `script_loader_src`
+ * wszystko po `?`, a loader bez `site_key` dostaje odpowiedz 400: strona zostaje
+ * bez banera i bez domyslnej odmowy Consent Mode, a wlasciciel tego nie widzi.
+ * Adres z innym kluczem, z innego hosta albo pusty to decyzja strony i zostaje.
+ */
+function cookiezen_restore_loader_key( $src, $handle = '' ) {
+    if ( 'cookiezen-loader' !== $handle || ! is_string( $src ) || ! preg_match( '#^(?:https?:)?//cz-cdn\.com/api/cmp/loader(?:\?|$)#', $src ) ) {
+        return $src;
+    }
+    if ( preg_match( '/[?&;]site_key=[^&]/', $src ) ) {
+        return $src;
+    }
+    return add_query_arg( 'site_key', get_option( 'cookiezen_site_key' ), $src );
+}
 
 /**
  * Atrybuty, po ktorych optymalizatory JS pomijaja skrypt: LiteSpeed
@@ -424,7 +444,7 @@ add_filter( 'script_loader_tag', 'cookiezen_pys_script_loader_tag', 10, 3 );
  * Bez lustra wtyczka usuwa identyfikatory, ktore zapisuje PYS: `pys*`,
  * `last_pys*`, `pbid`, `_fbp` i `_fbc` (dwa ostatnie PYS zaklada sam przy
  * ladowaniu piksela Meta), `__oppref` (identyfikator klikniecia OpenAI z PHP) oraz
- * wpis sessionStorage z referrerem sesji. Przy wycofaniu i na starcie kazdej
+ * wpisy PYS w sessionStorage. Przy wycofaniu i na starcie kazdej
  * odslony bez zgody, bo zdarzenie spoza haka (np. odswiezenie ID zdarzenia przy
  * koszyku) moze cos jeszcze zapisac do konca strony. Wyjatek to start z odpowiedzia
  * geo w drodze: odwiedzajacy spoza regionu dostanie za chwile zwolnienie, a
@@ -444,7 +464,7 @@ function cookiezen_pys_mirror_js( $site_key ) {
         . 'for(j=p.length-2;j>=0;j--){s.push(";domain=."+p.slice(j).join("."));}'
         . 'for(i=0;i<c.length;i++){m=c[i].split("=")[0].replace(/^\s+|\s+$/g,"");'
         . 'if(/^(pys|last_pys)|^(pbid|_fbp|_fbc|__oppref)$/.test(m)){for(j=0;j<s.length;j++){d.cookie=m+"=;path=/;max-age=0"+s[j];}}}'
-        . 'try{w.sessionStorage.removeItem("pys_session_entry_referrer");}catch(e){}}'
+        . 'try{w.sessionStorage.removeItem("pys_session_entry_referrer");w.sessionStorage.removeItem("pys_events_endpoint_off");w.sessionStorage.removeItem("pys_atc_done");}catch(e){}}'
         . 'function set(v,keep){on=v;try{d.cookie=n+"="+(v?"1":"")+";path=/"+(v?"":";max-age=0")+(location.protocol==="https:"?";SameSite=None;Secure":";SameSite=Lax");if(!v&&!keep){clear();}}catch(e){}}'
         . 'function start(){if(off){return true;}if(!h){return false;}if(h.meta){return !!h.meta.granted;}'
         . 'var c=h.existingCategories;return !!(h.hasConsent&&c&&c.marketing)||!!(h.region&&h.region.exempt);}'
@@ -607,7 +627,7 @@ add_action( 'wp_loaded', 'cookiezen_pys_unhook_session_orders' );
  * Licznik wersji znacznikow, ktore wtyczka wstawia do HTML. Podnosi sie go tylko
  * wtedy, gdy zmienia sie HTML strony, bo jego zmiana czysci page cache klientow.
  */
-define( 'COOKIEZEN_MARKUP_VERSION', '3' );
+define( 'COOKIEZEN_MARKUP_VERSION', '4' );
 
 /**
  * Jednorazowe czyszczenie page cache po zmianie znacznikow.
