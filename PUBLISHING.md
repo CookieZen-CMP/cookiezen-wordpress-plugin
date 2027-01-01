@@ -116,7 +116,14 @@ Grafiki mają warianty językowe.
 Plik bez sufiksu jest domyślny, a `banner-772x250-pl_PL.png` serwuje się polskim odwiedzającym; ta sama zasada działa dla zrzutów ekranu, na przykład `screenshot-1-pl_PL.png`.
 Zrzuty wymagają jednego pliku na każdą linię sekcji `== Screenshots ==` w `readme.txt`, więc sekcję dopisuje się razem z plikami, nigdy wcześniej.
 
+**Nazwa na stronie katalogu pochodzi z pierwszej linii `readme.txt`, a nie z nagłówka `Plugin Name`** (kod importu katalogu, `class-import.php`, sprawdzone 2027-01-01).
+Dlatego długa nazwa z frazami do wyszukiwarki stoi tylko w `readme.txt`, a `cookiezen.php` zostaje przy krótkim „CookieZen”, które klient widzi na liście wtyczek w swoim panelu.
+Plugin Check zgłasza tę różnicę jako ostrzeżenie `mismatched_plugin_name`; jest świadoma.
+
 ### Regeneracja grafik
+
+Zrzuty `screenshot-N.png` (angielskie) i `screenshot-N-pl_PL.png` (polskie) robi skrypt z repo `cmp-app`, bo fotografuje działający panel i produkcyjny baner: `scripts/store-gallery/`, galeria `wordpress`, z tym katalogiem `.wporg-assets/` jako miejscem wyniku.
+Instrukcja jest w nagłówku `generate.ts`, a zdania na slajdach podlegają tej samej zasadzie co opis: muszą być prawdziwe.
 
 Banery i ikonę składa `scripts/generate-wporg-assets.mjs` z logotypów marki, a wynik trafia do `.wporg-assets/`.
 Po każdej zmianie w generatorze uruchom go i podmień pliki w `assets/` w working copy SVN; katalog serwuje je niezależnie od `trunk/`, więc podmiana nie wymaga podbicia wersji wtyczki.
@@ -176,6 +183,17 @@ Po wysyłce sprawdź, że katalog podaje nową wersję (`https://api.wordpress.o
 
 Sam bump pola `Tested up to`, bez zmian w kodzie, jest dozwolony przez [wytyczne katalogu](https://developer.wordpress.org/plugins/wordpress-org/detailed-plugin-guidelines/).
 Rób go po każdym większym wydaniu WordPressa, ale dopiero po smoke teście na tej wersji.
+
+## Zmiana samego opisu, bez nowej wersji
+
+Opis, zrzuty i nazwę na stronie katalogu zmienia się bez podbijania wersji, więc strony klientów nie dostają aktualizacji.
+Katalog czyta opis z tagu wskazanego przez `Stable tag`, dlatego ten sam `readme.txt` trafia jednym commitem do `trunk/` i do `tags/<Stable tag>/`, a grafiki do `assets/`; zmiana w samym `trunk/` nic nie pokaże.
+Plików PHP w tagu nie dotykaj: kto już ma tę wersję, nie dostanie ich nigdy, a ten sam numer oznaczałby dwa różne kody.
+Katalog prosi, żeby nie wysyłać serii drobnych poprawek readme, więc wszystko idzie naraz.
+Zgoda właściciela i tłumaczenie obowiązują tak samo jak przy wydaniu.
+
+Regulamin katalogu (punkt 12) zakazuje upychania słów kluczowych i nazw konkurencyjnych wtyczek, więc zdanie o alternatywie dla innej platformy, które stoi na karcie Shopera, tu nie wchodzi.
+Opis nie mówi też, że nie przechowujemy danych osobowych ani że skrót adresu IP jest nieodwracalny: to pseudonimizacja, a regulamin CookieZen wymienia te dane jako osobowe (uzasadnienie w repo `cmp-app`, `docs/marketing/USP.md`, punkt 15).
 
 ## Tłumaczenie po wydaniu
 
@@ -276,7 +294,7 @@ CookieZen is a Consent Management Platform delivered as a service. The plugin co
 
 Why the service is required: all of the CMP logic runs on our backend, including automatic cookie scanning, tracker classification, geolocation for different legal frameworks, Google Consent Mode v2 signals and storage of consent records. None of it can be bundled into the plugin.
 
-Data sent: the site_key entered by the site owner in the plugin settings, plus the standard HTTP request headers of the visitor's browser (IP address, User-Agent, Referer) needed to deliver the script. IP addresses are irreversibly hashed on our side and are never stored in a form that allows identification.
+Data sent: the site_key entered by the site owner in the plugin settings, plus the standard HTTP request headers of the visitor's browser (IP address, User-Agent, Referer) needed to deliver the script. The consent register stores only a salted hash of the IP address, never the address itself.
 
 This is documented in readme.txt under "External services". Privacy policy: https://cookiezen.pl/polityka-prywatnosci Terms of service: https://cookiezen.pl/regulamin The service is operated by Semavo Solutions Sp. z o.o.
 ```

@@ -1,4 +1,4 @@
-=== CookieZen ===
+=== CookieZen - baner cookies i zgody RODO z Google Consent Mode v2 ===
 Contributors: cookiezen
 Tags: cookie banner, cookie consent, GDPR, google consent mode, cookie notice
 Requires at least: 5.5
@@ -8,38 +8,56 @@ Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Baner zgód cookie i CMP dla RODO. Google Consent Mode v2, automatyczny skaner cookies, dowody zgód i statystyki akceptacji.
+Baner cookies i zarządzanie zgodami RODO dla WordPress i WooCommerce. Google Consent Mode v2, automatyczny skaner cookies, rejestr zgód.
 
 == Description ==
 
-CookieZen zarządza zgodami odwiedzających Twoją stronę, wysyła pełne sygnały Consent Mode do Google i Microsoft, automatycznie skanuje cookies i zapisuje dowody zgód na wypadek kontroli. Wdrożenie zajmuje kilka minut.
+CookieZen to wtyczka z banerem cookies i zarządzaniem zgodami na pliki cookie dla WordPress i WooCommerce. Pokazuje odwiedzającym baner cookies, zarządza ich zgodami, wysyła komplet sygnałów Consent Mode do Google i Microsoft, skanuje strony w poszukiwaniu plików cookie i zapisuje każdą decyzję na wypadek kontroli. Wdrożenie zajmuje kilka minut.
 
-Wtyczka łączy stronę z kontem CookieZen. Cała logika, czyli skaner cookies, klasyfikacja trackerów, sygnały Consent Mode, rejestr zgód i statystyki, działa po stronie usługi CookieZen, więc wtyczka pozostaje lekka. Wygląd i treść banera zmieniasz w panelu, bez dotykania motywu i bez wstawiania czegokolwiek do kodu szablonu.
+Wtyczka łączy stronę z kontem CookieZen. CookieZen to platforma zarządzania zgodami (CMP) dostarczana jako usługa: skaner cookies, klasyfikacja trackerów, sygnały Consent Mode, rejestr zgód i statystyki działają po stronie CookieZen, więc sama wtyczka pozostaje lekka. Wygląd i treść banera zmieniasz w panelu, bez dotykania motywu i bez wstawiania czegokolwiek do kodu szablonu.
 
-= Co nas wyróżnia =
+= Baner cookies w Twoich kolorach i językach =
 
-**Automatyczny skaner cookies**
-CookieZen przechodzi po kluczowych podstronach i wykrywa pliki cookie oraz piksele śledzące, także te uruchamiane dopiero po zgodzie. Skan powtarza się automatycznie co 30 dni, więc lista nie zostaje w tyle za zmianami na stronie.
+Kolory, logo, układ, treści i własny CSS zmieniasz w całości w panelu CookieZen, a zmiany trafiają na stronę bez aktualizowania wtyczki. W panelu dodajesz też potrzebne języki, z gotowymi tekstami w 27 językach, które możesz edytować, a baner wyświetla się w języku ustawionym na stronie, także na stronach z wtyczkami wielojęzycznymi.
 
-**Google Consent Mode v2 bez konfiguracji**
-Wszystkie wymagane sygnały trafiają do tagów Google, zanim te zaczną zbierać dane. Obsługujemy też url_passthrough i ads_data_redaction, więc Google Ads modeluje konwersje także wtedy, gdy odwiedzający nie wyrazi zgody na cookies. Nie musisz pisać własnych poleceń gtag ani niczego zmieniać w Google Tag Managerze.
+= Automatyczny skaner cookies =
 
-**Microsoft UET Consent Mode i zgody w Clarity**
+CookieZen przechodzi po kluczowych podstronach i wykrywa ciasteczka, czyli pliki cookie, oraz piksele śledzące, także te uruchamiane dopiero po zgodzie. Skan powtarza się automatycznie co 30 dni, więc lista nie zostaje w tyle za zmianami na stronie.
+
+= Google Consent Mode v2 bez konfiguracji =
+
+Wszystkie wymagane sygnały trafiają do tagów Google, zanim te zaczną zbierać dane. Obsługujemy też url_passthrough i ads_data_redaction, więc Google Ads może modelować konwersje także wtedy, gdy odwiedzający nie wyrazi zgody na cookies. Nie musisz pisać własnych poleceń gtag ani niczego zmieniać w Google Tag Managerze.
+
+= Microsoft UET Consent Mode i zgody w Clarity =
+
 Obsługujemy Consent Mode dla Microsoft Universal Event Tracking (UET), więc płatne kampanie w Microsoft Advertising mierzą konwersje zgodnie z decyzją użytkownika. Poprawny sygnał zgody przekazujemy również do Microsoft Clarity. Nie musisz łączyć dwóch narzędzi ani dopisywać kodu ręcznie.
 
-**Integracja z WP Consent API**
-Wtyczka WP Consent API sama nie zbiera zgód, tylko udostępnia je innym wtyczkom, więc bez menedżera zgód, który ją zasila, wtyczki zgodne z tym standardem zachowują się tak, jakby zgoda została udzielona. CookieZen przejmuje tę rolę automatycznie: decyzja odwiedzającego trafia do zgodnych wtyczek, takich jak WooCommerce, Google Site Kit, WP Statistics czy Pixel Manager, zarówno w JavaScripcie, jak i w kodzie PHP.
+= Zgody w WooCommerce i WP Consent API =
 
-**Meta Pixel i Conversions API z PixelYourSite czekają na zgodę**
-Jeśli korzystasz z PixelYourSite, CookieZen wstrzymuje jego piksele, zdarzenia wysyłane z serwera (Conversions API) i ciasteczka śledzące, dopóki odwiedzający nie wyrazi zgody na marketing, bez żadnej konfiguracji.
+Baner działa na każdej stronie sklepu WooCommerce, także w koszyku i w kasie. Jeśli korzystasz z wtyczki WP Consent API, CookieZen automatycznie przekazuje jej decyzję odwiedzającego, a przez nią zgodnym wtyczkom, takim jak WooCommerce, Google Site Kit, WP Statistics czy Pixel Manager, zarówno w JavaScripcie, jak i w kodzie PHP. Wtyczka WP Consent API sama nie zbiera zgód, więc bez menedżera zgód, który ją zasila, wtyczki zgodne z tym standardem zachowują się tak, jakby zgoda została udzielona.
 
-**Dowody zgód i statystyki**
-Każda decyzja odwiedzającego jest zapisywana z datą, godziną, krajem i językiem, co daje Ci dowód zgody na wypadek kontroli. Adresy IP hashujemy nieodwracalnie, więc nie przechowujemy danych osobowych osób odwiedzających Twoją stronę. W panelu widzisz też współczynnik akceptacji zgód, czyli ile ruchu realnie trafia do Twojej analityki i reklam.
+= Meta Pixel i TikTok Pixel czekają na zgodę =
 
-**Wiele domen w jednej cenie**
+Meta Pixel (Facebook Pixel) i TikTok Pixel wysyłają zdarzenia z przeglądarki dopiero po zgodzie odwiedzającego na marketing. Jeśli korzystasz z PixelYourSite, CookieZen wstrzymuje do tego momentu także jego zdarzenia wysyłane z serwera (Conversions API) i ciasteczka śledzące, bez żadnej konfiguracji.
+
+= Dowody zgód RODO i statystyki =
+
+CookieZen pomaga spełniać wymogi RODO i dyrektywy ePrivacy: odwiedzający wybiera w banerze, na które kategorie plików cookie się zgadza, a Ty masz dowód każdej decyzji na wypadek kontroli. W rejestrze zapisujemy decyzję, jej identyfikator, datę i godzinę, kraj, język, wersję polityki, informację o przeglądarce i skrót adresu IP, nigdy sam adres. W panelu widzisz też współczynnik akceptacji zgód, czyli ile ruchu realnie trafia do Twojej analityki i reklam.
+
+= Testy A/B banera =
+
+Porównaj dwie wersje banera na prawdziwym ruchu i sprawdź, która ma wyższy współczynnik akceptacji zgód. Testujesz kolory, teksty i układ przycisków, pozycję banera oraz czcionkę, a wynik jest ukryty, dopóki test nie zbierze dość decyzji albo nie minie 90 dni.
+
+= Jedna zgoda na subdomenach i wielu domenach =
+
+Odwiedzający decyduje raz, a jego wybór obowiązuje na stronie i na każdej subdomenie z tym samym Site Key, na przykład na blogu. Masz kilka domen z tą samą polityką cookies? Dodaj je w panelu do jednej listy i użyj na nich tego samego Site Key, a decyzja przeniesie się także między nimi.
+
+= Wiele domen w jednej cenie =
+
 Prowadzisz kilka stron albo dodatkowy sklep? Zarządzasz nimi z jednego panelu w ramach jednego planu, bez osobnych kont i osobnych opłat.
 
-**Polskie narzędzie**
+= Polskie narzędzie =
+
 Polska firma, panel i dokumentacja po polsku, wsparcie po polsku. Znamy specyfikę rynku i wystawiamy fakturę VAT w PLN.
 
 = Cennik =
@@ -67,6 +85,10 @@ Jeśli baner się nie pokazuje, sprawdź w ustawieniach wtyczki, czy Site Key je
 
 Site Key jest w panelu CookieZen, w zakładce Integracja Twojej domeny. Załóż darmowe konto na cookiezen.pl, dodaj domenę i skopiuj klucz.
 
+= Czy CookieZen to baner cookies, powiadomienie o ciasteczkach czy platforma CMP? =
+
+Wszystko naraz, tylko oglądane z różnych stron. Odwiedzający widzi baner cookies (po angielsku cookie banner), nazywany też powiadomieniem o ciasteczkach, w którym zgadza się na pliki cookie albo je odrzuca. Pod spodem CookieZen działa jako platforma zarządzania zgodami (CMP): skanuje stronę w poszukiwaniu cookies, przekazuje decyzję odwiedzającego do tagów Google i Microsoft i przechowuje dowody zgód.
+
 = Czy wtyczka jest darmowa? =
 
 Tak, wtyczka jest darmowa. Do działania potrzebuje konta w usłudze CookieZen, która ma bezterminowy plan Free do 1 000 sesji miesięcznie. Wyższe plany rozszerzają limit sesji.
@@ -77,7 +99,7 @@ Tak. Po rejestracji masz 14 dni pełnej wersji usługi, bez podawania danych kar
 
 = Czy jedno konto obsłuży kilka stron? =
 
-Tak. Jedno konto i jeden plan obejmują kilka stron, bez osobnych kont i osobnych opłat, a limit sesji planu jest wspólny dla wszystkich. Na każdej stronie instalujesz wtyczkę i wklejasz Site Key danej domeny.
+Tak. Jedno konto i jeden plan obejmują kilka stron, bez osobnych kont i osobnych opłat, a limit sesji planu jest wspólny dla wszystkich. Na każdej stronie instalujesz wtyczkę i wklejasz Site Key danej domeny albo jeden wspólny, jeśli strony mają dzielić jedną zgodę.
 
 = Czym jest Google Consent Mode v2 i czy go potrzebuję? =
 
@@ -135,15 +157,25 @@ CookieZen przechowuje też kilka małych wpisów technicznych w localStorage i s
 
 Wtyczka dodaje do stron jeden skrypt startowy z adresu `https://cz-cdn.com/api/cmp/loader?site_key=TWOJ_SITE_KEY`. Ładuje się przy każdej wizycie, bo baner musi wystartować i przekazać sygnały zgody, zanim zrobią to narzędzia analityczne i marketingowe.
 
-Żądanie niesie Twój Site Key, który identyfikuje stronę w CookieZen, oraz standardowe nagłówki żądania przeglądarki odwiedzającego (adres IP, User-Agent, Referer), niezbędne do dostarczenia skryptu. Adresy IP są nieodwracalnie hashowane po stronie CookieZen i nie są przechowywane w formie umożliwiającej identyfikację. Skaner cookies, klasyfikacja trackerów, geolokalizacja dla różnych ram prawnych, sygnały Google Consent Mode i rejestr zgód działają w usłudze CookieZen.
+Żądanie niesie Twój Site Key, który identyfikuje stronę w CookieZen, oraz standardowe nagłówki żądania przeglądarki odwiedzającego (adres IP, User-Agent, Referer), niezbędne do dostarczenia skryptu. W rejestrze zgód zapisujemy tylko skrót adresu IP, nigdy sam adres. Skaner cookies, klasyfikacja trackerów, geolokalizacja dla różnych ram prawnych, sygnały Google Consent Mode i rejestr zgód działają w usłudze CookieZen.
 
 = Czy wtyczka działa bez połączenia z internetem? =
 
 Nie. CookieZen jest usługą, czyli platformą zarządzania zgodami. Baner, klasyfikacja cookies i rejestr zgód działają w oparciu o serwery CookieZen, więc wymagane jest aktywne konto i połączenie z siecią.
 
+== Screenshots ==
+
+1. Baner cookies w kolorach Twojej strony, na komputerze i na telefonie.
+2. Dokąd trafiają sygnały zgody: Google, Microsoft, Meta i TikTok.
+3. Ciasteczka znalezione przez automatyczny skaner.
+4. Statystyki zgód: współczynnik akceptacji, urządzenia i kraje.
+5. Wynik testu A/B dwóch wersji banera.
+6. Rejestr zgód gotowy na kontrolę i do eksportu do CSV.
+7. Trzy kroki na start: instalacja wtyczki, założenie konta, wklejenie Site Key.
+
 == External services ==
 
-CookieZen jest platformą zarządzania zgodami dostarczaną jako usługa. Wtyczka łączy Twoją stronę z usługą CookieZen pod adresem cz-cdn.com, żeby wyświetlić baner zgód i zapisać zgody odwiedzających; bez tego połączenia baner nie może działać. Przy każdej wizycie wysyła Twój Site Key i standardowe nagłówki żądania przeglądarki odwiedzającego (adres IP, User-Agent, Referer), a adresy IP są nieodwracalnie hashowane po stronie CookieZen. Szczegóły opisuje FAQ.
+CookieZen jest platformą zarządzania zgodami dostarczaną jako usługa. Wtyczka łączy Twoją stronę z usługą CookieZen pod adresem cz-cdn.com, żeby wyświetlić baner zgód i zapisać zgody odwiedzających; bez tego połączenia baner nie może działać. Przy każdej wizycie wysyła Twój Site Key i standardowe nagłówki żądania przeglądarki odwiedzającego (adres IP, User-Agent, Referer), a w rejestrze zgód zostaje tylko skrót adresu IP. Szczegóły opisuje FAQ.
 
 Usługę dostarcza Semavo Solutions Sp. z o.o.: [Polityka prywatności](https://cookiezen.pl/polityka-prywatnosci), [Polityka cookies](https://cookiezen.pl/polityka-cookies), [Regulamin](https://cookiezen.pl/regulamin).
 

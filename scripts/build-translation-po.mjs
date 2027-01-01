@@ -29,8 +29,8 @@ const BASE = 'https://translate.wordpress.org/projects/wp-plugins/cookiezen'
 
 // Sekcje readme, ktorych tytul nie jest tekstem do tlumaczenia (katalog ma dla nich wlasne etykiety).
 const SKIP_SECTIONS = new Set(['Description', 'Installation', 'Frequently Asked Questions', 'Changelog', 'Upgrade Notice', 'Screenshots'])
-// Teksty, ktorych docs/readme-pl.txt nie tlumaczy: nazwa marki i tytul sekcji pisany w obu plikach po angielsku.
-const README_FIXED = { CookieZen: 'CookieZen', 'External services': 'Usługi zewnętrzne' }
+// Tytul sekcji pisany w obu plikach po angielsku, wiec docs/readme-pl.txt go nie tlumaczy.
+const README_FIXED = { 'External services': 'Usługi zewnętrzne' }
 // Naglowek wtyczki: nazwa, autor i adresy zostaja bez zmian.
 const UI_UNCHANGED = new Set(['CookieZen', 'Semavo Solutions Sp. z o.o.'])
 // Teksty, ktore swiadomie zostaja takie same po polsku; kazdy inny identyczny tekst to brak tlumaczenia.
@@ -69,13 +69,15 @@ function fill(exportText, translate) {
   return { text: blocks.join('\n\n') + '\n', missing, same, used }
 }
 
-/** Jednostki readme w kolejnosci dokumentu: krotki opis, naglowki, akapity i punkty list. */
+/** Jednostki readme w kolejnosci dokumentu: nazwa wtyczki, krotki opis, naglowki, akapity i punkty list. */
 function readmeUnits(path) {
   const lines = readFileSync(path, 'utf8').split('\n')
+  const name = lines[0].match(/^===\s*(.+?)\s*===$/)
+  if (!name) throw new Error(`${path}: pierwsza linia nie jest nazwa wtyczki (=== Nazwa ===)`)
   let i = 0
   while (lines[i].trim()) i++
   while (!lines[i].trim()) i++
-  const units = [['short', lines[i].trim()]]
+  const units = [['name', name[1]], ['short', lines[i].trim()]]
   let section = null
   let buf = []
   const flush = () => { if (buf.length) units.push(['para', buf.join('\n')]); buf = [] }

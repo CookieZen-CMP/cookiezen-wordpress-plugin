@@ -1,4 +1,4 @@
-=== CookieZen ===
+=== CookieZen - Cookie Banner & Cookie Consent for GDPR and Google Consent Mode v2 ===
 Contributors: cookiezen
 Tags: cookie banner, cookie consent, GDPR, google consent mode, cookie notice
 Requires at least: 5.5
@@ -8,39 +8,57 @@ Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Cookie consent banner and GDPR consent platform with Google Consent Mode v2, an automatic cookie scanner and stored consent records.
+GDPR cookie banner and cookie consent for WordPress and WooCommerce: Google Consent Mode v2, Microsoft UET, cookie scanner and consent records.
 
 == Description ==
 
-CookieZen manages the consent of everyone who visits your site, sends the full set of Consent Mode signals to Google and Microsoft, scans your pages for cookies and stores every consent decision in case of an audit. Setting it up takes a few minutes.
+CookieZen is a cookie banner and cookie consent plugin for WordPress and WooCommerce. It shows your visitors a cookie notice, manages their consent, sends the full set of Consent Mode signals to Google and Microsoft, scans your pages for cookies and stores every consent decision in case of an audit. Setting it up takes a few minutes.
 
-The plugin connects your site to a CookieZen account. All of the logic, meaning the cookie scanner, tracker classification, Consent Mode signals, the consent register and the statistics, runs on the CookieZen service, so the plugin itself stays small. You change the look and the wording of the banner in the panel, without touching your theme and without pasting anything into your template code.
+The plugin connects your site to a CookieZen account. CookieZen is a consent management platform (CMP) delivered as a service: the cookie scanner, tracker classification, Consent Mode signals, the consent register and the statistics all run on the CookieZen service, so the plugin itself stays small. You change the look and the wording of the banner in the panel, without touching your theme and without pasting anything into your template code.
 
-= What makes CookieZen different =
+= Cookie banner in your colors and your languages =
 
-**Automatic cookie scanner**
+You change the colors, the logo, the layout, the wording and your own CSS entirely from the CookieZen panel, and the changes reach your site without updating the plugin. You add the languages you need in the panel, with ready-made texts in 27 languages that you can edit, and the banner follows the language set on the page, including on sites with multilingual plugins.
+
+= Automatic cookie scanner =
+
 CookieZen crawls the key pages of your site and detects cookies and tracking pixels, including the ones that only fire after consent is given. The scan repeats every 30 days, so the list does not fall behind the changes you make to the site.
 
-**Google Consent Mode v2 with no configuration**
+= Google Consent Mode v2 with no configuration =
+
 Every required signal reaches Google tags before they start collecting data. url_passthrough and ads_data_redaction are supported as well, so Google Ads can still model conversions when a visitor declines cookies. You do not have to write your own gtag calls or change anything in Google Tag Manager.
 
-**Microsoft UET Consent Mode and consent in Clarity**
+= Microsoft UET Consent Mode and consent in Clarity =
+
 Consent Mode for Microsoft Universal Event Tracking (UET) is supported, so paid campaigns in Microsoft Advertising measure conversions in line with the visitor's decision. The correct consent signal is passed to Microsoft Clarity too. There is nothing to connect and no code to add by hand.
 
-**WP Consent API integration**
-The WP Consent API plugin does not collect consent itself, it only exposes it to other plugins, so without a consent manager feeding it, plugins that follow the standard behave as if consent had been granted. CookieZen takes that role automatically: the visitor's decision reaches compatible plugins such as WooCommerce, Google Site Kit, WP Statistics or Pixel Manager, both in JavaScript and in PHP code.
+= Consent in WooCommerce and the WP Consent API =
 
-**Meta Pixel and Conversions API from PixelYourSite wait for consent**
-If you use PixelYourSite, CookieZen holds its pixels, its server-side events (Conversions API) and its tracking cookies until the visitor gives marketing consent, with no configuration.
+The banner works on every page of a WooCommerce shop, including the cart and the checkout. If you use the WP Consent API plugin, CookieZen passes the visitor's decision to it automatically, and through it to compatible plugins such as WooCommerce, Google Site Kit, WP Statistics or Pixel Manager, both in JavaScript and in PHP code. The WP Consent API plugin does not collect consent itself, so without a consent manager feeding it, plugins that follow the standard behave as if consent had been granted.
 
-**Consent records and statistics**
-Every decision is stored with its date, time, country and language, which gives you proof of consent in case of an audit. IP addresses are irreversibly hashed, so no personal data about the people visiting your site is kept. The panel also shows your consent acceptance rate, meaning how much of your traffic actually reaches your analytics and your ads.
+= Meta Pixel and TikTok Pixel wait for consent =
 
-**Several domains on one plan**
+Meta Pixel (Facebook Pixel) and TikTok Pixel send events from the browser only after the visitor gives marketing consent. If you use PixelYourSite, CookieZen also holds its server-side events (Conversions API) and its tracking cookies until then, with no configuration.
+
+= GDPR consent records and statistics =
+
+CookieZen helps you meet the requirements of the GDPR and the ePrivacy Directive: visitors choose in the banner which categories of cookies they accept, and you keep proof of every decision in case of an audit. The register stores the decision, its ID, the date and time, the country, the language, the policy version, browser information and a hash of the IP address, never the address itself. The panel also shows your consent acceptance rate, meaning how much of your traffic actually reaches your analytics and your ads.
+
+= A/B tests of the banner =
+
+Compare two versions of the banner on real traffic and see which one has the higher consent acceptance rate. You can test the colors, the texts and layout of the buttons, the position of the banner and the font, and the result stays hidden until the test has collected enough decisions or reached its 90-day limit.
+
+= One consent across subdomains and domains =
+
+Visitors decide once, and their choice applies on your site and on every subdomain with the same Site Key, for example on your blog. Do you run several domains with the same cookie policy? Add them to one list in the panel and use the same Site Key on each, and the decision carries over between them as well.
+
+= Several domains on one plan =
+
 Running more than one site, or a shop next to a company page? You manage them from a single panel within one plan, without separate accounts and separate fees.
 
-**A Polish product**
-A Polish company, a panel and documentation in Polish, and support in Polish. We know this market and we issue a VAT invoice in PLN.
+= A Polish product =
+
+A Polish company, a panel and documentation in Polish, and support in Polish. We know the Polish market and issue VAT invoices in PLN.
 
 = Pricing =
 
@@ -67,6 +85,10 @@ If the banner does not appear, check that the Site Key is saved in the plugin se
 
 The Site Key is in the CookieZen panel, in the Integration tab of your domain. Create a free account at cookiezen.pl, add your domain and copy the key.
 
+= Is CookieZen a cookie banner, a cookie notice or a consent management platform? =
+
+All three, seen from different sides. What your visitors see is a cookie banner, often called a cookie notice, where they accept or decline cookies. Behind it CookieZen works as a consent management platform (CMP): it scans the site for cookies, passes the visitor's decision to Google and Microsoft tags and keeps the consent records.
+
 = Is the plugin free? =
 
 Yes, the plugin is free. It needs an account in the CookieZen service, which has a permanent Free plan for up to 1,000 sessions per month. Higher plans raise the session limit.
@@ -77,7 +99,7 @@ Yes. After signing up you get 14 days of the full service, with no card details 
 
 = Can I use one account for several sites? =
 
-Yes. One account and one plan cover several sites, without separate accounts and separate fees, and the plan's session limit is shared by all of them. On each site you install the plugin and paste the Site Key of that domain.
+Yes. One account and one plan cover several sites, without separate accounts and separate fees, and the plan's session limit is shared by all of them. On each site you install the plugin and paste the Site Key of that domain, or one shared key if the sites should share one consent.
 
 = What is Google Consent Mode v2 and do I need it? =
 
@@ -135,15 +157,25 @@ CookieZen also keeps a few small technical entries in the browser's localStorage
 
 The plugin adds one loader script to your pages, from `https://cz-cdn.com/api/cmp/loader?site_key=YOUR_SITE_KEY`. It loads on every visit, because the banner has to start and pass the consent signals before your analytics and marketing tools do.
 
-The request carries your Site Key, which identifies your site in CookieZen, and the standard request headers of the visitor's browser (IP address, User-Agent, Referer) that are needed to deliver the script. IP addresses are irreversibly hashed on the CookieZen side and are not stored in a form that allows identification. The cookie scanner, tracker classification, geolocation for different legal frameworks, Google Consent Mode signals and the consent register all run on the CookieZen service.
+The request carries your Site Key, which identifies your site in CookieZen, and the standard request headers of the visitor's browser (IP address, User-Agent, Referer) that are needed to deliver the script. The consent register stores only a hash of the IP address, never the address itself. The cookie scanner, tracker classification, geolocation for different legal frameworks, Google Consent Mode signals and the consent register all run on the CookieZen service.
 
 = Does the plugin work without an internet connection? =
 
 No. CookieZen is a service, a consent management platform. The banner, the cookie classification and the consent register rely on CookieZen servers, so an active account and a network connection are required.
 
+== Screenshots ==
+
+1. The cookie banner in the colors of your site, on a computer and on a phone.
+2. Where the consent signals go: Google, Microsoft, Meta and TikTok.
+3. Cookies found by the automatic scanner. The panel is in Polish.
+4. Consent statistics: acceptance rate, devices and countries.
+5. The result of an A/B test of two banner versions.
+6. The consent register, ready for an audit and for export to CSV.
+7. Three steps to start: install the plugin, create an account, paste the Site Key.
+
 == External services ==
 
-CookieZen is a consent management platform delivered as a service. The plugin connects your site to the CookieZen service at cz-cdn.com to show the consent banner and record your visitors' consent; without that connection the banner cannot work. On every visit it sends your Site Key and the standard request headers of the visitor's browser (IP address, User-Agent, Referer), and IP addresses are irreversibly hashed on the CookieZen side. The FAQ describes it in more detail.
+CookieZen is a consent management platform delivered as a service. The plugin connects your site to the CookieZen service at cz-cdn.com to show the consent banner and record your visitors' consent; without that connection the banner cannot work. On every visit it sends your Site Key and the standard request headers of the visitor's browser (IP address, User-Agent, Referer), and the consent register stores only a hash of the IP address. The FAQ describes it in more detail.
 
 The service is provided by Semavo Solutions Sp. z o.o.: [Privacy policy](https://cookiezen.pl/polityka-prywatnosci), [Cookie policy](https://cookiezen.pl/polityka-cookies), [Terms of service](https://cookiezen.pl/regulamin).
 
